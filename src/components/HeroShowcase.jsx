@@ -22,6 +22,8 @@ const curtainVariants = {
     },
   },
   exit: (direction) => ({
+    position: 'absolute',
+    inset: 0,
     x: direction >= 0 ? -52 : 52,
     scale: 0.975,
     zIndex: 10,
@@ -88,14 +90,12 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
     [currentIndex]
   );
 
-  // Subtle auto-advance (pauses automatically on hover/focus/interaction)
   useEffect(() => {
     if (paused) return undefined;
     const timer = setInterval(() => paginate(1), AUTO_ADVANCE_MS);
     return () => clearInterval(timer);
   }, [paused, paginate]);
 
-  // Keyboard navigation
   useEffect(() => {
     const onKeyDown = (e) => {
       const tag = document.activeElement?.tagName;
@@ -145,11 +145,14 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
       onPointerLeave={handlePointerLeave}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="relative w-full min-h-[820px] sm:min-h-[860px] lg:h-screen lg:min-h-[680px] overflow-hidden select-none"
+      className="relative w-full lg:h-screen lg:min-h-[720px] overflow-hidden select-none"
       style={{ backgroundColor: currentSlide.bgColor }}
     >
       {/* ============================================================
           FULL-BLEED HORIZONTAL CURTAIN-WIPE SLIDE LAYER
+          On mobile (< lg), active slide is `relative` so expanding
+          "Buying options" naturally grows height and pushes the bottom
+          teaser card down — zero clipping or overlap!
          ============================================================ */}
       <AnimatePresence initial={false} custom={direction} mode="sync">
         <motion.div
@@ -163,14 +166,14 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
             backgroundColor: currentSlide.bgColor,
             backgroundImage: `radial-gradient(circle at 50% 42%, ${currentSlide.spotlightColor} 0%, transparent 56%), radial-gradient(circle at 50% 50%, transparent 55%, rgba(0,0,0,0.22) 100%)`,
           }}
-          className="absolute inset-0 w-full h-full flex flex-col justify-between"
+          className="relative lg:absolute lg:inset-0 w-full lg:h-full flex flex-col justify-between"
         >
           {/* Subtle Photographic Studio Grain Texture */}
           <div className="absolute inset-0 studio-grain opacity-[0.035] pointer-events-none" />
 
-          {/* Main Hero Canvas (~83% viewport height on desktop) */}
-          <div className="relative flex-1 w-[92%] max-w-[1340px] mx-auto pt-20 pb-4 flex flex-col justify-center">
-            {/* Subtle edge hit zones on wide desktop screens (never occluding hero controls) */}
+          {/* Main Hero Canvas */}
+          <div className="relative flex-1 w-[92%] max-w-[1340px] mx-auto pt-20 pb-8 lg:pb-4 flex flex-col justify-center">
+            {/* Subtle outer edge hit zones on extra-wide desktop */}
             <button
               type="button"
               onClick={() => paginate(-1)}
@@ -185,7 +188,7 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
             />
 
             {/* Giant Layered Display Typography BEHIND the 3D Coffee Cup */}
-            <div className="absolute inset-x-0 top-18 sm:top-20 lg:inset-0 flex items-start lg:items-center justify-center pointer-events-none z-10 overflow-visible pt-12 lg:pt-0">
+            <div className="absolute inset-x-0 top-18 sm:top-20 lg:inset-0 flex items-start lg:items-center justify-center pointer-events-none z-10 overflow-visible pt-10 lg:pt-0">
               <motion.div
                 initial={{ x: direction * 80, opacity: 0.6 }}
                 animate={{ x: 0, opacity: 1 }}
@@ -193,7 +196,6 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
                 style={{ x: typeX, y: typeY }}
                 className="relative inline-flex items-center justify-center lg:-mt-6"
               >
-                {/* Slide Index (Top-Left of giant word) */}
                 <span
                   id="slideIndexLabel"
                   className="absolute -top-[0.38em] left-[0.02em] font-sans font-light text-white text-[clamp(2rem,5vw,4.6rem)] leading-none tracking-[-0.03em] z-20"
@@ -201,7 +203,6 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
                   {currentSlide.index}
                 </span>
 
-                {/* Massive Ultra-Bold Uppercase Display Headline */}
                 <h1
                   id="slideHeadline"
                   style={{ color: currentSlide.accentTextColor }}
@@ -210,13 +211,12 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
                   {currentSlide.title}
                 </h1>
 
-                {/* Short Thin Horizontal White Line Underneath Index Side */}
                 <span className="absolute left-[0.04em] -bottom-[0.08em] w-7 md:w-10 h-[2px] bg-white/90" />
               </motion.div>
             </div>
 
             {/* Foreground 3-Column Hero Grid */}
-            <div className="relative z-20 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_270px] items-center gap-5 lg:gap-4 h-full">
+            <div className="relative z-20 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_276px] items-center gap-6 lg:gap-4 h-full">
               {/* Left Column: Short punchy copy + Slide controls */}
               <motion.div
                 initial={{ y: 18, opacity: 0 }}
@@ -241,7 +241,6 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
                   </button>
                 </div>
 
-                {/* Slide Controls (Prev / Animated Progress Indicators / Next) */}
                 <div
                   className="mt-4 lg:mt-5 inline-flex items-center gap-3"
                   onPointerDown={(e) => e.stopPropagation()}
@@ -273,7 +272,7 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
                             <motion.span
                               key={`${s.id}-${paused ? 'paused' : 'run'}`}
                               initial={{ scaleX: 0 }}
-                              animate={{ scaleX: paused ? 1 : 1 }}
+                              animate={{ scaleX: 1 }}
                               transition={
                                 paused
                                   ? { duration: 0.2 }
@@ -310,12 +309,14 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
                 />
               </div>
 
-              {/* Right Column: Minimalist Interactive Accordion */}
+              {/* Right Column: Minimalist Interactive Accordion
+                  On desktop, centered vertically (`lg:self-center lg:pt-12`) so opening
+                  "Buying options" has generous room and NEVER touches the bottom teaser card! */}
               <motion.div
                 initial={{ y: 18, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="order-3 flex justify-center lg:justify-end lg:self-end lg:pb-8"
+                className="order-3 flex justify-center lg:justify-end lg:self-center lg:pt-10 pb-2 lg:pb-0"
               >
                 <HeroAccordion
                   slide={currentSlide}
@@ -326,16 +327,23 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
             </div>
           </div>
 
-          {/* Reserved Bottom Teaser Card Height (~16-17vh) */}
-          <div className="h-[116px] sm:h-[130px] lg:h-[16.5vh] lg:min-h-[126px] lg:max-h-[162px] shrink-0" />
+          {/* Desktop-only reserved slot for the absolute synchronized teaser card */}
+          <div className="hidden lg:block h-[16vh] min-h-[122px] max-h-[156px] shrink-0" />
+
+          {/* Mobile/Tablet (< lg) in-flow bottom teaser card — expands naturally below Buying options! */}
+          <div className="lg:hidden px-4 sm:px-8 pt-2">
+            <div className="max-w-[1280px] mx-auto bg-[#FAF9F6] text-[#141815] shadow-[0_-10px_32px_rgba(0,0,0,0.14)] overflow-hidden">
+              <BottomCardContent card={currentSlide.bottomCard} onAddBundle={onAddBundle} />
+            </div>
+          </div>
         </motion.div>
       </AnimatePresence>
 
       {/* ============================================================
-          SYNCHRONIZED BOTTOM INSET WHITE TEASER CARD
+          DESKTOP (lg+) SYNCHRONIZED BOTTOM INSET WHITE TEASER CARD
          ============================================================ */}
-      <div className="absolute bottom-0 inset-x-0 z-30 px-4 sm:px-8 md:px-12 lg:px-16 pointer-events-none">
-        <div className="relative max-w-[1280px] mx-auto h-[116px] sm:h-[130px] lg:h-[16.5vh] lg:min-h-[126px] lg:max-h-[162px] overflow-hidden shadow-[0_-14px_40px_rgba(0,0,0,0.16)] pointer-events-auto">
+      <div className="hidden lg:block absolute bottom-0 inset-x-0 z-30 px-12 xl:px-16 pointer-events-none">
+        <div className="relative max-w-[1280px] mx-auto h-[16vh] min-h-[122px] max-h-[156px] overflow-hidden shadow-[0_-14px_40px_rgba(0,0,0,0.16)] pointer-events-auto">
           <AnimatePresence initial={false} custom={direction} mode="sync">
             <motion.div
               key={currentSlide.id}
@@ -346,75 +354,79 @@ export default function HeroShowcase({ onAddToBag, onAddBundle, onOpenCustomizer
               exit="exit"
               className="absolute inset-0 bg-[#FAF9F6] text-[#141815] flex items-center justify-between overflow-hidden"
             >
-              {currentSlide.bottomCard.type === 'ingredients' ? (
-                <div className="w-full h-full grid grid-cols-1 sm:grid-cols-[40%_60%] items-center bg-[#F7F6F3]">
-                  <div className="px-5 sm:px-9 md:px-11">
-                    <h2 className="font-serif text-[1.2rem] sm:text-[1.45rem] md:text-[1.7rem] font-bold tracking-[-0.025em] leading-tight text-[#141815]">
-                      {currentSlide.bottomCard.heading}
-                    </h2>
-                    <p className="text-[11.5px] sm:text-[12px] text-[#5B605D] mt-1">
-                      {currentSlide.bottomCard.subtext}
-                    </p>
-                  </div>
-
-                  <div className="hidden sm:flex h-full items-center justify-end overflow-hidden">
-                    <img
-                      src={currentSlide.bottomCard.image}
-                      alt={currentSlide.bottomCard.imageAlt}
-                      className="w-full h-full object-cover object-right ingredients-mask"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="w-full h-full px-5 sm:px-9 md:px-11 flex items-center justify-between gap-4 bg-[#FAF9F6]">
-                  <div>
-                    <h2 className="font-serif text-[1.15rem] sm:text-[1.45rem] md:text-[1.7rem] font-bold tracking-[-0.025em] leading-tight text-[#141815]">
-                      {currentSlide.bottomCard.heading}
-                    </h2>
-                    <div className="mt-1.5 flex items-center gap-3">
-                      <span className="text-[12px] text-[#5B605D] hidden md:inline">
-                        {currentSlide.bottomCard.subtext}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onAddBundle(currentSlide.bottomCard)}
-                        className="text-[11px] sm:text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#1D3B2A] underline underline-offset-4 hover:opacity-70 transition-opacity cursor-pointer"
-                      >
-                        Add Trio &middot; RM{currentSlide.bottomCard.bundlePrice}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
-                    {currentSlide.bottomCard.items.map((item, i) => (
-                      <div key={item.name} className="flex items-center gap-1.5 sm:gap-3">
-                        <div className="flex flex-col items-center">
-                          <div
-                            style={{ backgroundColor: item.tint }}
-                            className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center p-1.5 border border-black/5 overflow-hidden"
-                          >
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              className="h-full w-auto object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.16)]"
-                            />
-                          </div>
-                          <span className="hidden lg:block text-[10px] font-semibold text-[#4E5350] mt-1 tracking-tight">
-                            {item.name}
-                          </span>
-                        </div>
-                        {i < currentSlide.bottomCard.items.length - 1 && (
-                          <Plus className="w-3.5 h-3.5 text-[#141815]/45 shrink-0" strokeWidth={2} />
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <BottomCardContent card={currentSlide.bottomCard} onAddBundle={onAddBundle} />
             </motion.div>
           </AnimatePresence>
         </div>
       </div>
     </section>
+  );
+}
+
+function BottomCardContent({ card, onAddBundle }) {
+  if (card.type === 'ingredients') {
+    return (
+      <div className="w-full h-full grid grid-cols-1 sm:grid-cols-[40%_60%] items-center bg-[#F7F6F3] min-h-[112px]">
+        <div className="px-5 py-5 sm:py-0 sm:px-9 md:px-11">
+          <h2 className="font-serif text-[1.2rem] sm:text-[1.45rem] md:text-[1.68rem] font-bold tracking-[-0.025em] leading-tight text-[#141815]">
+            {card.heading}
+          </h2>
+          <p className="text-[11.5px] sm:text-[12px] text-[#5B605D] mt-1">{card.subtext}</p>
+        </div>
+
+        <div className="hidden sm:flex h-full items-center justify-end overflow-hidden">
+          <img
+            src={card.image}
+            alt={card.imageAlt}
+            className="w-full h-full object-cover object-right ingredients-mask"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full h-full px-5 py-4 sm:py-4 lg:py-0 sm:px-9 md:px-11 flex items-center justify-between gap-4 bg-[#FAF9F6] min-h-[112px]">
+      <div>
+        <h2 className="font-serif text-[1.15rem] sm:text-[1.45rem] md:text-[1.68rem] font-bold tracking-[-0.025em] leading-tight text-[#141815]">
+          {card.heading}
+        </h2>
+        <div className="mt-1.5 flex items-center gap-3">
+          <span className="text-[12px] text-[#5B605D] hidden md:inline">{card.subtext}</span>
+          <button
+            type="button"
+            onClick={() => onAddBundle(card)}
+            className="text-[11px] sm:text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#1D3B2A] underline underline-offset-4 hover:opacity-70 transition-opacity cursor-pointer"
+          >
+            Add Trio &middot; RM{card.bundlePrice}
+          </button>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
+        {card.items.map((item, i) => (
+          <div key={item.name} className="flex items-center gap-1.5 sm:gap-3">
+            <div className="flex flex-col items-center">
+              <div
+                style={{ backgroundColor: item.tint }}
+                className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center p-1.5 border border-black/5 overflow-hidden"
+              >
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="h-full w-auto object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.16)]"
+                />
+              </div>
+              <span className="hidden lg:block text-[10px] font-semibold text-[#4E5350] mt-1 tracking-tight">
+                {item.name}
+              </span>
+            </div>
+            {i < card.items.length - 1 && (
+              <Plus className="w-3.5 h-3.5 text-[#141815]/45 shrink-0" strokeWidth={2} />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

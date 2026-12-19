@@ -2,12 +2,147 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Minus, Plus, X } from 'lucide-react';
 import { allDrinksData } from '../data/slidesData';
+import floatBeansImg from '../assets/float-beans.webp';
+import floatIceImg from '../assets/float-ice.webp';
+import floatCaramelImg from '../assets/float-caramel.webp';
+import floatMatchaImg from '../assets/float-matcha.webp';
+import floatChocoImg from '../assets/float-choco.webp';
 
 const ADDONS = [
   { name: 'Extra Espresso Shot', label: 'Extra Shot', price: 2 },
   { name: 'Cream Cheese Foam', label: 'Cheese Foam', price: 2 },
   { name: 'Biscuit Crumble', label: 'Crumble', price: 1.5 },
 ];
+
+/**
+ * Returns flavor-matched floating studio elements around the cup
+ * for each of the 17 RUMA COFFEE drinks.
+ */
+function getFlavorAccents(drinkId) {
+  if (['chocolate-latte', 'mocha', 'chocolate-cheese', 'tiramisu-latte'].includes(drinkId)) {
+    return [
+      {
+        src: floatChocoImg,
+        alt: 'Dark Belgian chocolate curls',
+        className: 'w-20 sm:w-24 left-4 sm:left-6 bottom-16 sm:bottom-20',
+        floatY: 11,
+        rotate: [-10, 8],
+        duration: 4.8,
+      },
+      {
+        src: drinkId === 'chocolate-latte' || drinkId === 'chocolate-cheese' ? floatChocoImg : floatBeansImg,
+        alt: 'Flavor accent',
+        className: 'w-16 sm:w-20 right-4 sm:right-6 top-20 sm:top-24',
+        floatY: 13,
+        rotate: [12, -8],
+        duration: 5.2,
+      },
+      {
+        src: floatIceImg,
+        alt: 'Crystal ice cube',
+        className: 'w-11 sm:w-13 right-8 bottom-16 opacity-90',
+        floatY: 9,
+        rotate: [-8, 12],
+        duration: 4.3,
+      },
+    ];
+  }
+
+  if (['matcha-latte', 'matcha-cheese-latte'].includes(drinkId)) {
+    return [
+      {
+        src: floatMatchaImg,
+        alt: 'Fresh Uji green tea leaves',
+        className: 'w-20 sm:w-24 left-4 sm:left-6 bottom-16 sm:bottom-20',
+        floatY: 12,
+        rotate: [-12, 10],
+        duration: 4.9,
+      },
+      {
+        src: floatIceImg,
+        alt: 'Crystal ice cube',
+        className: 'w-14 sm:w-16 right-5 sm:right-7 top-20 sm:top-24',
+        floatY: 11,
+        rotate: [10, -10],
+        duration: 4.5,
+      },
+      {
+        src: floatMatchaImg,
+        alt: 'Green tea leaf accent',
+        className: 'w-12 sm:w-14 right-6 bottom-16 rotate-45 opacity-90',
+        floatY: 9,
+        rotate: [16, -6],
+        duration: 4.1,
+      },
+    ];
+  }
+
+  if (
+    [
+      'caramel-macchiato',
+      'butterscotch-latte',
+      'gula-apong-latte',
+      'gula-melaka-latte',
+      'caramel-cheese-latte',
+      'gula-melaka-cheese-latte',
+    ].includes(drinkId)
+  ) {
+    return [
+      {
+        src: floatCaramelImg,
+        alt: 'Golden caramel cube',
+        className: 'w-16 sm:w-20 left-5 sm:left-7 bottom-16 sm:bottom-20',
+        floatY: 12,
+        rotate: [-10, 8],
+        duration: 4.8,
+      },
+      {
+        src: floatBeansImg,
+        alt: 'Roasted espresso beans',
+        className: 'w-16 sm:w-20 right-4 sm:right-6 top-20 sm:top-24',
+        floatY: 13,
+        rotate: [12, -8],
+        duration: 5.1,
+      },
+      {
+        src: floatIceImg,
+        alt: 'Crystal ice cube',
+        className: 'w-11 sm:w-13 right-8 bottom-16 opacity-90',
+        floatY: 9,
+        rotate: [-10, 10],
+        duration: 4.4,
+      },
+    ];
+  }
+
+  // Classic espresso & creamy lattes (Spanish, Vanilla, Hazelnut, Americano, Cream Cheese)
+  return [
+    {
+      src: floatIceImg,
+      alt: 'Crystal ice cube',
+      className: 'w-15 sm:w-18 left-5 sm:left-7 bottom-16 sm:bottom-20',
+      floatY: 12,
+      rotate: [-8, 10],
+      duration: 4.7,
+    },
+    {
+      src: floatBeansImg,
+      alt: 'Roasted espresso beans',
+      className: 'w-17 sm:w-21 right-4 sm:right-6 top-20 sm:top-24',
+      floatY: 13,
+      rotate: [10, -10],
+      duration: 5.0,
+    },
+    {
+      src: floatIceImg,
+      alt: 'Crystal ice highlight',
+      className: 'w-10 sm:w-12 right-8 bottom-16 opacity-85',
+      floatY: 9,
+      rotate: [14, -8],
+      duration: 4.2,
+    },
+  ];
+}
 
 export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag }) {
   const drink = allDrinksData.find((d) => d.id === drinkId) || null;
@@ -56,6 +191,7 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
 
   const unitPrice = drink ? drink.price + addonsTotal : 0;
   const grandTotal = unitPrice * qty;
+  const flavorAccents = drink ? getFlavorAccents(drink.id) : [];
 
   return (
     <AnimatePresence>
@@ -75,19 +211,26 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
             exit={{ y: 16, opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[940px] max-h-[92vh] bg-[#FAF8F4] text-[#141815] grid grid-cols-1 md:grid-cols-[44%_56%] overflow-hidden shadow-2xl my-auto"
+            className="w-full max-w-[960px] max-h-[92vh] bg-[#FAF8F4] text-[#141815] grid grid-cols-1 md:grid-cols-[46%_54%] overflow-hidden shadow-2xl my-auto"
           >
-            {/* Left Color-Blocked 3D Cup Showcase */}
+            {/* Left Color-Blocked 3D Cup Showcase with Flavor Accents & Clear Product Name */}
             <div
               style={{
                 backgroundColor: drink.tint,
                 backgroundImage:
-                  'radial-gradient(circle at 50% 45%, rgba(255,255,255,0.18) 0%, transparent 60%)',
+                  'radial-gradient(circle at 50% 48%, rgba(255,255,255,0.20) 0%, transparent 58%), radial-gradient(circle at 50% 50%, transparent 55%, rgba(0,0,0,0.22) 100%)',
               }}
-              className="relative flex flex-col items-center justify-center px-6 py-7 md:py-10 text-white overflow-hidden"
+              className="relative flex flex-col items-center justify-between px-6 pt-5 pb-6 md:py-7 text-white overflow-hidden min-h-[330px] md:min-h-[520px]"
             >
-              <div className="absolute top-4 inset-x-5 flex items-center justify-between">
-                <span className="text-xl font-light tracking-tight opacity-85">{drink.num}</span>
+              {/* Top Bar: Index + Clear Series/Flavor Header + Prev/Next */}
+              <div className="relative z-20 w-full flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-lg font-light tracking-tight opacity-90">{drink.num}</span>
+                  <span className="w-5 h-[1px] bg-white/40" />
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-white/85">
+                    {drink.notes.flavor}
+                  </span>
+                </div>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
@@ -108,29 +251,66 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                 </div>
               </div>
 
-              <span
-                aria-hidden="true"
-                className="absolute font-display font-black uppercase text-[4.5rem] md:text-[5.2rem] tracking-[-0.03em] text-white/14 pointer-events-none select-none whitespace-nowrap"
-              >
-                {drink.word}
-              </span>
+              {/* Clear Bold Full Product Name Display in Visual Stage */}
+              <div className="relative z-10 text-center mt-2">
+                <div className="font-display font-black uppercase text-[1.45rem] sm:text-[1.75rem] leading-[1.05] tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
+                  {drink.name}
+                </div>
+              </div>
 
-              <motion.img
-                key={drink.id}
-                src={drink.image}
-                alt={drink.name}
-                initial={{ y: 12, opacity: 0, scale: 0.94 }}
-                animate={{ y: [0, -8, 0], opacity: 1, scale: 1 }}
-                transition={{
-                  opacity: { duration: 0.3 },
-                  scale: { duration: 0.35 },
-                  y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
-                }}
-                className="relative z-10 h-[210px] sm:h-[260px] md:h-[320px] w-auto object-contain drop-shadow-[0_26px_28px_rgba(8,10,12,0.34)] mt-4"
-              />
+              {/* Background Watermark + Floating Flavor Accents + 3D Floating Cup */}
+              <div className="relative flex-1 w-full flex items-center justify-center my-1">
+                <span
+                  aria-hidden="true"
+                  className="absolute font-display font-black uppercase text-[4.2rem] md:text-[5rem] tracking-[-0.03em] text-white/12 pointer-events-none select-none whitespace-nowrap"
+                >
+                  {drink.word}
+                </span>
+
+                {/* Orbiting Flavor-Matched Real Studio Elements */}
+                {flavorAccents.map((acc, i) => (
+                  <motion.img
+                    key={`${drink.id}-acc-${i}`}
+                    src={acc.src}
+                    alt={acc.alt}
+                    initial={{ opacity: 0, scale: 0.78 }}
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      y: [0, -acc.floatY, 0],
+                      rotate: [acc.rotate[0], acc.rotate[1], acc.rotate[0]],
+                    }}
+                    transition={{
+                      opacity: { duration: 0.35, delay: i * 0.08 },
+                      scale: { duration: 0.4, delay: i * 0.08 },
+                      y: { duration: acc.duration, repeat: Infinity, ease: 'easeInOut' },
+                      rotate: { duration: acc.duration, repeat: Infinity, ease: 'easeInOut' },
+                    }}
+                    className={`absolute z-10 h-auto object-contain drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] pointer-events-none select-none ${acc.className}`}
+                  />
+                ))}
+
+                {/* Floating 3D Cup */}
+                <div className="relative z-20 flex flex-col items-center">
+                  <motion.img
+                    key={drink.id}
+                    src={drink.image}
+                    alt={drink.name}
+                    initial={{ y: 12, opacity: 0, scale: 0.94 }}
+                    animate={{ y: [0, -8, 0], opacity: 1, scale: 1 }}
+                    transition={{
+                      opacity: { duration: 0.3 },
+                      scale: { duration: 0.35 },
+                      y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
+                    }}
+                    className="h-[205px] sm:h-[245px] md:h-[295px] w-auto object-contain drop-shadow-[0_26px_28px_rgba(8,10,12,0.34)]"
+                  />
+                  <div className="w-32 h-4 -mt-1 rounded-full bg-black/45 blur-lg" />
+                </div>
+              </div>
 
               {/* Live Option Summary Chips */}
-              <div className="relative z-10 mt-4 flex flex-wrap justify-center gap-1.5">
+              <div className="relative z-20 mt-2 flex flex-wrap justify-center gap-1.5">
                 <span className="px-2.5 py-1 text-[10.5px] font-semibold border border-white/35 bg-black/15">
                   {sweetness}
                 </span>
@@ -149,7 +329,7 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
             </div>
 
             {/* Right Warm Cream Customizer Panel */}
-            <div className="p-6 md:p-8 overflow-y-auto flex flex-col gap-5">
+            <div className="p-6 md:p-8 overflow-y-auto flex flex-col gap-4 sm:gap-5">
               <div className="flex items-center justify-between pb-3 border-b border-black/10">
                 <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D3B2A]">
                   {drink.series === 'cheese' ? 'RUMA Cheese Series' : 'Classic Series'} &middot; 12oz
@@ -177,7 +357,6 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                 <p className="text-[13.5px] text-[#555A57] leading-relaxed mt-1.5">{drink.desc}</p>
               </div>
 
-              {/* Tasting Profile Strip */}
               <div className="grid grid-cols-3 gap-3 py-3 border-y border-black/10">
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-black/45">
@@ -203,7 +382,6 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                 </div>
               </div>
 
-              {/* Sweetness */}
               <div>
                 <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-black/60 mb-2">
                   Sweetness Level
@@ -226,7 +404,6 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                 </div>
               </div>
 
-              {/* Ice Level */}
               <div>
                 <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-black/60 mb-2">
                   Ice Level
@@ -249,7 +426,6 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                 </div>
               </div>
 
-              {/* Add-Ons */}
               <div>
                 <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-black/60 mb-2">
                   Optional Add-Ons
@@ -278,7 +454,6 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                 </div>
               </div>
 
-              {/* Quantity & Add to Bag */}
               <div className="mt-auto pt-4 border-t border-black/10 flex items-center gap-3">
                 <div className="inline-flex items-center border border-black/20 bg-white">
                   <button
