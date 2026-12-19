@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-brand: "Barlow Condensed", sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Seamless fade for overhead studio ingredient strip */
+.ingredients-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+}
+
+/* 3D depth helpers */
+.perspective-stage {
+  perspective: 1300px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
