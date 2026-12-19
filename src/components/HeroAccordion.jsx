@@ -2,17 +2,19 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 
-/**
- * Right-Column Hero Interactive Accordion
- * 3 minimalist rows with thin white dividers (rgba(255,255,255,0.4)),
- * smooth + -> x rotation, and smooth height reveal that never breaks the 100vh layout.
- */
-export default function HeroAccordion({ slide, onAddToBag }) {
+export default function HeroAccordion({ slide, onAddToBag, onToggleOpen }) {
   const [openKey, setOpenKey] = useState(null);
   const [sweetness, setSweetness] = useState('Regular');
   const [extraCheese, setExtraCheese] = useState(false);
 
-  const toggle = (key) => setOpenKey((prev) => (prev === key ? null : key));
+  const toggle = (key) => {
+    setOpenKey((prev) => {
+      const next = prev === key ? null : key;
+      if (onToggleOpen) onToggleOpen(Boolean(next));
+      return next;
+    });
+  };
+
   const unitPrice = slide.price + (extraCheese ? 2 : 0);
 
   const rows = [
@@ -49,7 +51,7 @@ export default function HeroAccordion({ slide, onAddToBag }) {
                 onClick={() => setSweetness(opt)}
                 className={`px-2.5 py-1 text-[11px] font-medium border transition-colors cursor-pointer ${
                   sweetness === opt
-                    ? 'bg-white text-[#141615] border-white'
+                    ? 'bg-white text-[#141815] border-white'
                     : 'border-white/40 text-white hover:border-white'
                 }`}
               >
@@ -61,7 +63,7 @@ export default function HeroAccordion({ slide, onAddToBag }) {
               onClick={() => setExtraCheese((v) => !v)}
               className={`px-2.5 py-1 text-[11px] font-medium border transition-colors cursor-pointer ${
                 extraCheese
-                  ? 'bg-white text-[#141615] border-white'
+                  ? 'bg-white text-[#141815] border-white'
                   : 'border-white/40 text-white hover:border-white'
               }`}
             >
@@ -79,10 +81,11 @@ export default function HeroAccordion({ slide, onAddToBag }) {
                 image: slide.productImage,
                 tint: slide.bgColor,
                 sweetness: `${sweetness} Sweet`,
+                ice: 'Regular Ice',
                 addons: extraCheese ? ['Cream Cheese Foam'] : [],
               })
             }
-            className="w-full py-2 px-3.5 bg-white text-[#141615] text-[12px] font-bold tracking-wide flex items-center justify-between hover:bg-white/90 transition-colors cursor-pointer"
+            className="w-full py-2 px-3.5 bg-white text-[#141815] text-[12px] font-bold tracking-wide flex items-center justify-between hover:bg-white/90 transition-colors cursor-pointer"
           >
             <span>Add to Bag &middot; {slide.size}</span>
             <span>RM{unitPrice.toFixed(2)}</span>
@@ -94,7 +97,7 @@ export default function HeroAccordion({ slide, onAddToBag }) {
 
   return (
     <div
-      className="w-full max-w-[270px] border-t border-white/40"
+      className="w-full max-w-[300px] lg:max-w-[270px] border-t border-white/40"
       onPointerDown={(e) => e.stopPropagation()}
     >
       {rows.map((row) => {
@@ -105,7 +108,7 @@ export default function HeroAccordion({ slide, onAddToBag }) {
               type="button"
               onClick={() => toggle(row.key)}
               aria-expanded={isOpen}
-              className="w-full py-3 flex items-center justify-between gap-4 text-left text-[13.5px] font-medium text-white hover:opacity-85 transition-opacity cursor-pointer"
+              className="w-full py-2.5 lg:py-3 flex items-center justify-between gap-4 text-left text-[13px] lg:text-[13.5px] font-medium text-white hover:opacity-85 transition-opacity cursor-pointer"
             >
               <span>{row.label}</span>
               <motion.span

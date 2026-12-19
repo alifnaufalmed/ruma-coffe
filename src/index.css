@@ -3,6 +3,7 @@
 @theme {
   --font-brand: "Barlow Condensed", sans-serif;
   --font-display: "Montserrat", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -12,15 +13,20 @@
   }
 }
 
-/* Seamless fade for overhead studio ingredient strip */
+/* Seamless left alpha feather for studio overhead ingredient strip */
 .ingredients-mask {
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%);
   mask-image: linear-gradient(to right, transparent 0%, #000 18%);
 }
 
-/* 3D depth helpers */
+/* Subtle photographic studio grain overlay for realistic texture */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* True 3D perspective stage */
 .perspective-stage {
-  perspective: 1300px;
+  perspective: 1400px;
 }
 
 .preserve-3d {
