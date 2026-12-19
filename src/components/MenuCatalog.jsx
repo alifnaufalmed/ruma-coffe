@@ -539,7 +539,7 @@ export default function MenuCatalog({ onAddToBag, onAddBundle, onOpenCustomizer 
                   Same-day chilled COD &amp; bulk office coffee orders
                 </p>
                 <p className="text-[12px] text-white/50 mt-0.5">
-                  Message 016-675 8829 for custom event packages
+                  Message 018-388 6673 for custom event packages
                 </p>
               </div>
             </div>
@@ -556,7 +556,7 @@ export default function MenuCatalog({ onAddToBag, onAddBundle, onOpenCustomizer 
               </h2>
               <p className="text-[14px] text-white/75 leading-relaxed mt-3 max-w-lg">
                 Have a custom milk request, bulk office order, or want to check today&rsquo;s live
-                availability? Message our roastery bar straight at 016-675 8829.
+                availability? Message our roastery bar straight at 018-388 6673.
               </p>
 
               <div className="mt-7 max-w-md border-t border-white/15">
@@ -593,7 +593,7 @@ export default function MenuCatalog({ onAddToBag, onAddBundle, onOpenCustomizer 
                   <span className="text-[11px] uppercase tracking-[0.16em] text-white/60">
                     Official WhatsApp
                   </span>
-                  <span className="font-serif text-xl font-bold text-[#F2C2A2]">016-675 8829</span>
+                  <span className="font-serif text-xl font-bold text-[#F2C2A2]">018-388 6673</span>
                 </div>
                 <label
                   htmlFor="quickDmInput"

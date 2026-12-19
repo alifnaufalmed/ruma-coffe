@@ -69,7 +69,7 @@ export default function BagDrawer({ open, onClose, bag, onUpdateQty, onRemove, o
     if (!bag.length) return;
     const encoded = encodeURIComponent(buildOrderMessage());
     window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encoded}`, '_blank', 'noopener,noreferrer');
-    onNotify('Opening WhatsApp (016-675 8829)...');
+    onNotify('Opening WhatsApp (018-388 6673)...');
   };
 
   return (

@@ -138,7 +138,7 @@ export default function Navbar({ bagCount, onOpenBag, onOpenWhatsApp, activeNav,
                 }}
                 className="pt-4 pb-1 text-left text-[14px] font-bold text-[#1D3B2A] cursor-pointer"
               >
-                Direct WhatsApp &middot; 016-675 8829 ↗
+                Direct WhatsApp &middot; 018-388 6673 ↗
               </button>
             </div>
           </motion.nav>

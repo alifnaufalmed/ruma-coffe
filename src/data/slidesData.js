@@ -8,7 +8,7 @@ import floatCaramelImg from '../assets/float-caramel.webp';
 import floatMatchaImg from '../assets/float-matcha.webp';
 import ingredientsStripImg from '../assets/ingredients-strip.webp';
 
-export const WHATSAPP_PHONE = '60166758829';
+export const WHATSAPP_PHONE = '60183886673';
 
 /**
  * 4 Curated Hybrid Hero Slides
