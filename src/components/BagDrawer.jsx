@@ -89,9 +89,9 @@ export default function BagDrawer({ open, onClose, bag, onUpdateQty, onRemove, o
             exit={{ x: '100%' }}
             transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[440px] h-full bg-[#FAF8F4] text-[#141815] flex flex-col shadow-2xl"
+            className="w-full max-w-[440px] h-[100dvh] bg-[#FAF8F4] text-[#141815] flex flex-col shadow-2xl"
           >
-            <div className="px-6 py-5 bg-white border-b border-black/10 flex items-center justify-between">
+            <div className="px-6 py-5 bg-white border-b border-black/10 flex items-center justify-between shrink-0">
               <div>
                 <h2 className="font-serif text-xl font-bold tracking-[-0.02em]">Order Bag</h2>
                 <p className="text-[11.5px] text-black/50">
@@ -108,7 +108,7 @@ export default function BagDrawer({ open, onClose, bag, onUpdateQty, onRemove, o
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-6 py-4 divide-y divide-black/10">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-4 divide-y divide-black/10">
               {bag.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-16">
                   <p className="font-serif text-lg font-bold">Your bag is empty</p>

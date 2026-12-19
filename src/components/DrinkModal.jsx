@@ -32,15 +32,15 @@ function getFlavorAccents(drinkId) {
       {
         src: drinkId === 'chocolate-latte' || drinkId === 'chocolate-cheese' ? floatChocoImg : floatBeansImg,
         alt: 'Flavor accent',
-        className: 'w-16 sm:w-20 right-4 sm:right-6 top-20 sm:top-24',
-        floatY: 13,
+        className: 'w-14 sm:w-20 right-4 sm:right-6 top-6 sm:top-16',
+        floatY: 11,
         rotate: [12, -8],
         duration: 5.2,
       },
       {
         src: floatIceImg,
         alt: 'Crystal ice cube',
-        className: 'w-11 sm:w-13 right-8 bottom-16 opacity-90',
+        className: 'w-10 sm:w-13 right-6 sm:right-8 bottom-6 sm:bottom-14 opacity-90',
         floatY: 9,
         rotate: [-8, 12],
         duration: 4.3,
@@ -53,7 +53,7 @@ function getFlavorAccents(drinkId) {
       {
         src: floatMatchaImg,
         alt: 'Fresh Uji green tea leaves',
-        className: 'w-20 sm:w-24 left-4 sm:left-6 bottom-16 sm:bottom-20',
+        className: 'w-18 sm:w-24 left-3 sm:left-6 bottom-8 sm:bottom-18',
         floatY: 12,
         rotate: [-12, 10],
         duration: 4.9,
@@ -61,7 +61,7 @@ function getFlavorAccents(drinkId) {
       {
         src: floatIceImg,
         alt: 'Crystal ice cube',
-        className: 'w-14 sm:w-16 right-5 sm:right-7 top-20 sm:top-24',
+        className: 'w-12 sm:w-16 right-4 sm:right-7 top-6 sm:top-16',
         floatY: 11,
         rotate: [10, -10],
         duration: 4.5,
@@ -69,7 +69,7 @@ function getFlavorAccents(drinkId) {
       {
         src: floatMatchaImg,
         alt: 'Green tea leaf accent',
-        className: 'w-12 sm:w-14 right-6 bottom-16 rotate-45 opacity-90',
+        className: 'w-11 sm:w-14 right-5 sm:right-6 bottom-6 sm:bottom-14 rotate-45 opacity-90',
         floatY: 9,
         rotate: [16, -6],
         duration: 4.1,
@@ -91,7 +91,7 @@ function getFlavorAccents(drinkId) {
       {
         src: floatCaramelImg,
         alt: 'Golden caramel cube',
-        className: 'w-16 sm:w-20 left-5 sm:left-7 bottom-16 sm:bottom-20',
+        className: 'w-14 sm:w-20 left-4 sm:left-7 bottom-8 sm:bottom-18',
         floatY: 12,
         rotate: [-10, 8],
         duration: 4.8,
@@ -99,15 +99,15 @@ function getFlavorAccents(drinkId) {
       {
         src: floatBeansImg,
         alt: 'Roasted espresso beans',
-        className: 'w-16 sm:w-20 right-4 sm:right-6 top-20 sm:top-24',
-        floatY: 13,
+        className: 'w-14 sm:w-20 right-4 sm:right-6 top-6 sm:top-16',
+        floatY: 11,
         rotate: [12, -8],
         duration: 5.1,
       },
       {
         src: floatIceImg,
         alt: 'Crystal ice cube',
-        className: 'w-11 sm:w-13 right-8 bottom-16 opacity-90',
+        className: 'w-10 sm:w-13 right-6 sm:right-8 bottom-6 sm:bottom-14 opacity-90',
         floatY: 9,
         rotate: [-10, 10],
         duration: 4.4,
@@ -120,7 +120,7 @@ function getFlavorAccents(drinkId) {
     {
       src: floatIceImg,
       alt: 'Crystal ice cube',
-      className: 'w-15 sm:w-18 left-5 sm:left-7 bottom-16 sm:bottom-20',
+      className: 'w-13 sm:w-18 left-4 sm:left-7 bottom-8 sm:bottom-18',
       floatY: 12,
       rotate: [-8, 10],
       duration: 4.7,
@@ -128,15 +128,15 @@ function getFlavorAccents(drinkId) {
     {
       src: floatBeansImg,
       alt: 'Roasted espresso beans',
-      className: 'w-17 sm:w-21 right-4 sm:right-6 top-20 sm:top-24',
-      floatY: 13,
+      className: 'w-15 sm:w-21 right-4 sm:right-6 top-6 sm:top-16',
+      floatY: 11,
       rotate: [10, -10],
       duration: 5.0,
     },
     {
       src: floatIceImg,
       alt: 'Crystal ice highlight',
-      className: 'w-10 sm:w-12 right-8 bottom-16 opacity-85',
+      className: 'w-9 sm:w-12 right-6 sm:right-8 bottom-6 sm:bottom-14 opacity-85',
       floatY: 9,
       rotate: [14, -8],
       duration: 4.2,
@@ -203,15 +203,16 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24 }}
           onClick={onClose}
-          className="fixed inset-0 z-[75] bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-[75] bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-6"
         >
           <motion.div
-            initial={{ y: 20, opacity: 0, scale: 0.97 }}
+            id="drinkModalSheet"
+            initial={{ y: 28, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 16, opacity: 0, scale: 0.97 }}
+            exit={{ y: 20, opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[960px] max-h-[92vh] bg-[#FAF8F4] text-[#141815] grid grid-cols-1 md:grid-cols-[46%_54%] overflow-hidden shadow-2xl my-auto"
+            className="w-full max-w-[960px] max-h-[92dvh] bg-[#FAF8F4] text-[#141815] flex flex-col md:grid md:grid-cols-[46%_54%] overflow-y-auto md:overflow-hidden overscroll-contain touch-pan-y shadow-2xl"
           >
             {/* Left Color-Blocked 3D Cup Showcase with Flavor Accents & Clear Product Name */}
             <div
@@ -220,7 +221,7 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                 backgroundImage:
                   'radial-gradient(circle at 50% 48%, rgba(255,255,255,0.20) 0%, transparent 58%), radial-gradient(circle at 50% 50%, transparent 55%, rgba(0,0,0,0.22) 100%)',
               }}
-              className="relative flex flex-col items-center justify-between px-6 pt-5 pb-6 md:py-7 text-white overflow-hidden min-h-[330px] md:min-h-[520px]"
+              className="relative shrink-0 flex flex-col items-center justify-between px-5 pt-4 pb-5 md:px-6 md:py-7 text-white overflow-hidden min-h-[268px] sm:min-h-[310px] md:min-h-[520px]"
             >
               {/* Top Bar: Index + Clear Series/Flavor Header + Prev/Next */}
               <div className="relative z-20 w-full flex items-center justify-between">
@@ -252,8 +253,8 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
               </div>
 
               {/* Clear Bold Full Product Name Display in Visual Stage */}
-              <div className="relative z-10 text-center mt-2">
-                <div className="font-display font-black uppercase text-[1.45rem] sm:text-[1.75rem] leading-[1.05] tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
+              <div className="relative z-10 text-center mt-1.5 md:mt-2">
+                <div className="font-display font-black uppercase text-[1.35rem] sm:text-[1.7rem] leading-[1.05] tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
                   {drink.name}
                 </div>
               </div>
@@ -262,7 +263,7 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
               <div className="relative flex-1 w-full flex items-center justify-center my-1">
                 <span
                   aria-hidden="true"
-                  className="absolute font-display font-black uppercase text-[4.2rem] md:text-[5rem] tracking-[-0.03em] text-white/12 pointer-events-none select-none whitespace-nowrap"
+                  className="absolute font-display font-black uppercase text-[3.8rem] md:text-[5rem] tracking-[-0.03em] text-white/12 pointer-events-none select-none whitespace-nowrap"
                 >
                   {drink.word}
                 </span>
@@ -303,14 +304,14 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                       scale: { duration: 0.35 },
                       y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
                     }}
-                    className="h-[205px] sm:h-[245px] md:h-[295px] w-auto object-contain drop-shadow-[0_26px_28px_rgba(8,10,12,0.34)]"
+                    className="h-[175px] sm:h-[225px] md:h-[295px] w-auto object-contain drop-shadow-[0_26px_28px_rgba(8,10,12,0.34)]"
                   />
-                  <div className="w-32 h-4 -mt-1 rounded-full bg-black/45 blur-lg" />
+                  <div className="w-28 md:w-32 h-3.5 md:h-4 -mt-1 rounded-full bg-black/45 blur-lg" />
                 </div>
               </div>
 
               {/* Live Option Summary Chips */}
-              <div className="relative z-20 mt-2 flex flex-wrap justify-center gap-1.5">
+              <div className="relative z-20 mt-1.5 flex flex-wrap justify-center gap-1.5">
                 <span className="px-2.5 py-1 text-[10.5px] font-semibold border border-white/35 bg-black/15">
                   {sweetness}
                 </span>
@@ -329,7 +330,7 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
             </div>
 
             {/* Right Warm Cream Customizer Panel */}
-            <div className="p-6 md:p-8 overflow-y-auto flex flex-col gap-4 sm:gap-5">
+            <div className="shrink-0 md:shrink px-5 pt-5 pb-0 md:p-8 md:overflow-y-auto md:overscroll-contain flex flex-col gap-4 sm:gap-5">
               <div className="flex items-center justify-between pb-3 border-b border-black/10">
                 <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D3B2A]">
                   {drink.series === 'cheese' ? 'RUMA Cheese Series' : 'Classic Series'} &middot; 12oz
@@ -392,7 +393,7 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                       key={opt}
                       type="button"
                       onClick={() => setSweetness(opt)}
-                      className={`py-2 px-2 text-[12px] font-semibold border transition-colors cursor-pointer ${
+                      className={`py-2.5 px-2 text-[12px] font-semibold border transition-colors cursor-pointer ${
                         sweetness === opt
                           ? 'bg-[#1D3B2A] border-[#1D3B2A] text-white'
                           : 'bg-white border-black/15 text-[#141815] hover:border-[#1D3B2A]'
@@ -414,7 +415,7 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                       key={opt}
                       type="button"
                       onClick={() => setIce(opt)}
-                      className={`py-2 px-3 text-[12px] font-semibold border transition-colors cursor-pointer ${
+                      className={`py-2.5 px-3 text-[12px] font-semibold border transition-colors cursor-pointer ${
                         ice === opt
                           ? 'bg-[#1D3B2A] border-[#1D3B2A] text-white'
                           : 'bg-white border-black/15 text-[#141815] hover:border-[#1D3B2A]'
@@ -454,7 +455,8 @@ export default function DrinkModal({ drinkId, onClose, onSelectDrink, onAddToBag
                 </div>
               </div>
 
-              <div className="mt-auto pt-4 border-t border-black/10 flex items-center gap-3">
+              {/* Sticky bottom checkout bar on mobile so Add to Bag stays reachable while scrolling options */}
+              <div className="sticky bottom-0 z-30 -mx-5 px-5 pt-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] mt-2 bg-[#FAF8F4]/95 backdrop-blur-sm border-t border-black/10 md:static md:mx-0 md:px-0 md:pb-0 md:pt-4 md:mt-auto flex items-center gap-3">
                 <div className="inline-flex items-center border border-black/20 bg-white">
                   <button
                     type="button"
